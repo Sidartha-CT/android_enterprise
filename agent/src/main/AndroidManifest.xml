@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Needed to list saved networks. Background location is required too because the
+         agent runs from a broadcast receiver; without it Android returns an empty list. -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+
+    <!-- testOnly lets `dpm remove-active-admin` release Device Owner without a factory reset. -->
+    <application android:label="Enterprise Wi-Fi Agent" android:allowBackup="false" android:testOnly="true">
+
+        <!-- Becomes Device Owner via: adb shell dpm set-device-owner com.enterprise.wifilite/.AdminReceiver -->
+        <receiver android:name=".AdminReceiver" android:exported="true"
+            android:permission="android.permission.BIND_DEVICE_ADMIN">
+            <meta-data android:name="android.app.device_admin" android:resource="@xml/device_admin" />
+            <intent-filter><action android:name="android.app.action.DEVICE_ADMIN_ENABLED" /></intent-filter>
+        </receiver>
+
+        <!-- Commands from Linux. Only senders holding DUMP (= ADB shell / system) can reach it. -->
+        <receiver android:name=".CommandReceiver" android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter><action android:name="com.enterprise.wifilite.CMD" /></intent-filter>
+        </receiver>
+    </application>
+</manifest>

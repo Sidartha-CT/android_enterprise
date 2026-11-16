@@ -1,0 +1,13 @@
+{
+  "ssid": "netgear-eap1",
+  "security": "WPA2-ENTERPRISE",
+  "eap_method": "TTLS",
+  "phase2_method": "PAP",
+  "identity": "testuser",
+  "anonymous_identity": "anonymous",
+  "password": "CHANGE_ME",
+  "ca_certificate": "../certs/radius-ca.pem",
+  "domain_suffix_match": "Candela - SERVER",
+  "auto_connect": true,
+  "connection_timeout_s": 45
+}

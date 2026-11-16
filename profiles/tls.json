@@ -1,0 +1,12 @@
+{
+  "ssid": "netgear-eap1",
+  "security": "WPA2-ENTERPRISE",
+  "eap_method": "TLS",
+  "identity": "Candela - CLIENT",
+  "ca_certificate": "../certs/radius-ca.pem",
+  "domain_suffix_match": "Candela - SERVER",
+  "client_certificate": "../certs/client.p12",
+  "client_certificate_password": "CHANGE_ME",
+  "auto_connect": true,
+  "connection_timeout_s": 45
+}

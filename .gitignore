@@ -1,0 +1,24 @@
+# Certificates and keys: never commit (copy them from the RADIUS server on each machine)
+certs/*
+!certs/.gitkeep
+*.pem
+*.p12
+*.pfx
+*.key
+
+# Run output
+reports/
+
+# Python
+__pycache__/
+*.pyc
+
+# Android / Gradle build output (the prebuilt agent/ewifi-agent.apk IS committed)
+agent/build/
+agent/.gradle/
+agent/.kotlin/
+agent/local.properties
+agent/*.iml
+.idea/
+*.apk
+!agent/ewifi-agent.apk
